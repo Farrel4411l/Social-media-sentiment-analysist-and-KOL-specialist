@@ -1,93 +1,98 @@
 <!--
 Author: Muhammad Farrel Haidar
-Project: AI PR & KOL Specialist DSS, Empirical NLP Research & Academic Archive
+Branch: produk (AI PR & KOL Specialist DSS - MVP Product)
 -->
 
-# AI PR & KOL Specialist: Product MVP, Empirical NLP Research & Coursework Repository
+# AI PR & KOL Specialist — MVP Product (`produk`)
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.100%2B-009688.svg)](https://fastapi.tiangolo.com/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B.svg)](https://streamlit.io/)
-[![HuggingFace IndoBERT](https://img.shields.io/badge/HuggingFace-IndoBERT-yellow.svg)](https://huggingface.co/indobenchmark/indobert-base-p1)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-
-Repositori ini telah dirapikan dan dipisahkan berdasarkan **3 domain utama** serta **branch khusus** agar tim pengembang dan AI agent dapat langsung berfokus pada pembuatan **MVP Produk** tanpa kebingungan oleh berkas penelitian maupun tugas kuliah.
-
-> 📖 **Panduan Wajib untuk Tim & AI Agent:**
-> - [STRUCTURE.md](STRUCTURE.md) — Pemetaan lengkap struktur folder, histori perapian, dan strategi branch.
-> - [AGENTS.md](AGENTS.md) — Aturan navigasi & batasan khusus untuk AI Coding Agents.
+> 🌿 **Branch Aktif: `produk`**  
+> Branch ini khusus untuk **pengembangan Produk MVP**. Seluruh berkas penelitian, dataset training, manuskrip jurnal, dan tugas kuliah telah dipisahkan ke branch `penelitian` dan `tugas-kuliah`. Lihat [AGENTS.md](AGENTS.md) dan [STRUCTURE.md](STRUCTURE.md).
 
 ---
 
-## 🌿 Strategi Branch Repositori
-
-| Branch | Tujuan | Kondisi Struktur |
-|---|---|---|
-| **`produk`** | **Pengembangan MVP Produk** (*AI PR & KOL Specialist DSS*) | Hanya berisi kode & runtime produk (`api/`, `frontend/`, `rag/`, `models/`, `scraper/`, `data/`, `prototypes/`, `run.bat`) di root agar langsung siap dijalankan. |
-| **`penelitian`** | **Uji Coba Riset NLP & Publikasi Jurnal** | Berisi korpus 16k→12.777 ulasan, notebook, skrip training & eksperimen (`update.md`), aset 300 DPI, serta manuskrip JISKa/SKANIKA/Scopus. |
-| **`tugas-kuliah`** | **Arsip Tugas Kuliah** | Berisi tugas mata kuliah Java OOP (`oop-java/`) dan Makalah UTS / Draft Skripsi Bahasa Indonesia (`makalah-uts-skripsi-indo/`). |
-| **`main`** *(branch ini)* | **Monorepo Overview Terstruktur** | Menyimpan seluruh komponen secara terpisah ke dalam 3 folder: [`product/`](product/), [`research/`](research/), dan [`coursework/`](coursework/). |
-
-Untuk mulai fokus mengembangkan MVP produk:
-```bash
-git checkout produk
-```
-
----
-
-## 📁 Ringkasan Struktur Folder (`main`)
+## 📁 Struktur Direktori Produk MVP
 
 ```text
-cobapenelitianpart4/
-├── product/                        # [1] Cikal Bakal Produk (MVP AI PR & KOL Specialist DSS)
-│   ├── api/                        # FastAPI backend (main.py)
-│   ├── frontend/                   # Streamlit dashboard (app.py)
-│   ├── rag/                        # ChromaDB vectorstore & RAG orchestrator
-│   ├── models/                     # sentiment_engine.py, budget_predictor.py, slm_generator.py
-│   ├── scraper/                    # social_scraper.py (Apify Instagram & NewsAPI)
-│   ├── data/                       # budget_model.joblib & chroma_db/
-│   ├── prototypes/                 # Uji coba LLM awal (test_ddgs, test_g4f, test_gemini)
-│   ├── requirements.txt
-│   └── run.bat
-│
-├── research/                       # [2] Uji Coba Penelitian & Publikasi Jurnal
-│   ├── data/                       # Dataset raw (16k), clean (12.777), splits, IAA, results
-│   ├── models/                     # TF-IDF, XGBoost, tokenizer/config IndoBERT/XLM-R, README.md
-│   ├── notebooks/                  # 01_data_collection .. 05_comparative_analysis.ipynb
-│   ├── scraper/                    # Google Play Store scraper (gplay_scraper.py)
-│   ├── scripts/                    # Pipeline Opsi B + experiments/ (overnight runs & ensemble)
-│   ├── paper_assets/               # Grafik 300 DPI, table1..4, statistik McNemar/Kappa
-│   ├── publications/               # drafts/, templates/, jiska/, skanika/, tools/, scratch_archive/
-│   ├── docs/                       # IMPLEMENTATION_PLAN.md, README_reproducibility.md, update.md
-│   └── requirements.txt
-│
-├── coursework/                     # [3] Tugas Kuliah (Tema/Masalah Serupa)
-│   ├── oop-java/                   # Java 21 OOP Demo (src/, README_JAVA_PRESENTATION.md, PRESENTASI_DOSEN.md)
-│   └── makalah-uts-skripsi-indo/   # Makalah UTS / Skripsi Cover–Bab II IBI KKG (output/, assets/, scripts/, references_template_ibikkg/)
-│
-├── AGENTS.md                       # Instruksi navigasi khusus AI Agents
-├── STRUCTURE.md                    # Dokumentasi detail struktur & strategi branch
-└── README.md                       # Dokumentasi utama ini
+produk/
+├── api/
+│   ├── __init__.py
+│   └── main.py                 # FastAPI Backend (/analyze-sentiment, /generate-brief, /predict-budget, /generate-campaign-auto)
+├── frontend/
+│   └── app.py                  # Streamlit Dashboard UI
+├── rag/
+│   ├── __init__.py
+│   ├── vectorstore.py          # ChromaDB Vector Store (Framework AIDA, PAS, Cialdini, Scarcity)
+│   └── orchestrator.py         # RAG + SLM Pipeline Orchestrator
+├── models/
+│   ├── __init__.py
+│   ├── sentiment_engine.py     # Mesin sentimen aktif (saat ini: VADER + GoogleTranslator + TextBlob)
+│   ├── budget_predictor.py     # XGBRegressor estimasi budget & proyeksi ROI KOL
+│   └── slm_generator.py        # Generator JSON KOL Brief (Gemini API + fallback MockLLM)
+├── scraper/
+│   ├── __init__.py
+│   └── social_scraper.py       # Multi-source live scraper (Apify Instagram + NewsAPI)
+├── data/
+│   ├── __init__.py
+│   ├── budget_model.joblib     # Serialized XGBoost budget model
+│   └── chroma_db/              # Persisted Chroma vector database
+├── prototypes/                 # Skrip uji coba awal provider LLM
+│   ├── test_ddgs.py
+│   ├── test_g4f.py
+│   └── test_gemini.py
+├── run.bat                     # Launcher satu-klik Windows (Backend :9998 + Frontend :8501)
+├── requirements.txt            # Dependensi Python
+├── AGENTS.md                   # Aturan navigasi khusus AI Agents
+└── STRUCTURE.md                # Peta struktur folder & strategi branch
+```
+
+> **Catatan Lokal:** Folder `.idea/`, `out/`, file `.env`, dan subfolder bobot riset di dalam `models/` (`*_finetuned/`, `indobert_10epochs/`, `rf_tfidf.pkl`) bersifat *gitignored* di disk lokal agar artefak eksperimen tidak hilang saat berpindah branch. Jangan pernah di-commit ke branch `produk`.
+
+---
+
+## 🏗️ Alur Kerja Sistem MVP
+
+```text
+Streamlit UI (frontend/app.py)
+   │  POST /generate-campaign-auto
+   ▼
+FastAPI Backend (api/main.py)
+   ├─► 1. Live Scraper (scraper/social_scraper.py) ──► Apify Instagram + NewsAPI
+   ├─► 2. Sentiment Engine (models/sentiment_engine.py)
+   ├─► 3. RAG + Brief Generator (rag/orchestrator.py + rag/vectorstore.py + models/slm_generator.py)
+   └─► 4. Budget & ROI Predictor (models/budget_predictor.py + data/budget_model.joblib)
 ```
 
 ---
 
-## 🔬 Ringkasan Singkat Komponen Utama
+## 🚀 Cara Menjalankan MVP
 
-1. **Cikal Bakal Produk (`product/` — aktif di branch `produk`):**
-   - Pipeline DSS end-to-end: Scraping keyword (Apify Instagram + NewsAPI) $\rightarrow$ Analisis Sentimen & Emosi (`sentiment_engine.py`) $\rightarrow$ Retrieval Framework Marketing via ChromaDB (`rag/`) $\rightarrow$ Pembuatan KOL Brief JSON via Gemini API/MockLLM (`slm_generator.py`) $\rightarrow$ Estimasi Budget & Proyeksi ROI (`budget_predictor.py`).
-2. **Uji Coba Penelitian (`research/` — aktif di branch `penelitian`):**
-   - Studi komparatif *Neutral Collapse* pada 12.777 ulasan bersih e-commerce Indonesia (Tokopedia, Shopee, Lazada, Bukalapak; Cohen's Kappa $\kappa = 0.8662$).
-   - Benchmark utama Opsi B: IndoBERT-base-p1 meraih **Akurasi 65.26%, Macro-F1 61.76%, F1-Netral 40.73%, ROC-AUC 0.8055** (McNemar Netral $\chi^2 = 78.64, p < 0.0001$), disertai 17 variasi eksperimen lanjutan di `research/docs/update.md` dan naskah siap terbit untuk JISKa, SKANIKA, dan Scopus.
-3. **Tugas Kuliah (`coursework/` — aktif di branch `tugas-kuliah`):**
-   - **Java OOP:** Demonstrasi *God Method & Scope Leak* (`BadKolCampaignEngine.java`) vs *Single Responsibility Principle* (`GoodKolCampaignEngine.java`).
-   - **Makalah UTS / Draft Skripsi Bahasa Indonesia:** Naskah Cover s.d. Bab II & Daftar Pustaka format IBI Kwik Kian Gie (`Skripsi_Analisis_Sentimen_IndoBERT_Cover_sd_Bab2.pdf`).
+### 1. Siapkan Environment Variables (`.env`)
+Pastikan file `.env` (gitignored) di root berisi token yang dibutuhkan untuk mode live API:
+- `APIFY_API_TOKEN` — untuk scraping Instagram (`apify/instagram-scraper`)
+- `NEWS_API_KEY` — untuk scraping berita via NewsAPI
+- `GEMINI_API_KEY` — opsional (bisa juga diisi di sidebar Streamlit); jika kosong, `StrategistSLMGenerator` otomatis memakai fallback `MockLLM`.
+
+### 2. Jalankan Aplikasi
+**Opsi A — Launcher Windows (`run.bat`):**
+```bat
+run.bat
+```
+- Backend FastAPI: `http://localhost:9998` (Swagger Docs: `http://localhost:9998/docs`)
+- Frontend Streamlit: `http://localhost:8501`
+
+**Opsi B — Jalankan Manual di 2 Terminal:**
+```bash
+# Terminal 1: Backend API (Port 9998 sesuai default UI frontend/app.py)
+uvicorn api.main:app --host 0.0.0.0 --port 9998
+
+# Terminal 2: Frontend Streamlit
+streamlit run frontend/app.py --server.port 8501
+```
 
 ---
 
-## 👨‍💻 Kontributor & Peneliti
-- **Nama:** Muhammad Farrel Haidar (*Lead Researcher & Developer*)
-- **Program Studi:** S1 Teknik Informatika (Angkatan 2024, Semester 5)
-- **Email:** [muhammadfarrelhaidar@gmail.com](mailto:muhammadfarrelhaidar@gmail.com)
-- **LinkedIn:** [Muhammad Farrel Haidar](https://www.linkedin.com/in/muhammad-farrel-haidar-69364238a)
-- **GitHub:** [Farrel4411l](https://github.com/Farrel4411l)
+## 📌 Status Teknis Cikal Bakal MVP Saat Ini (Untuk Roadmap Tim)
+
+1. **Sentiment Engine (`models/sentiment_engine.py`):** Saat ini masih menggunakan `VADER` + `GoogleTranslator` + `TextBlob` (prototipe awal). Model IndoBERT hasil riset komparatif tersimpan di branch `penelitian` bila nantinya ingin diintegrasikan ke pipeline produksi.
+2. **Budget Predictor (`models/budget_predictor.py`):** Saat ini masih dilatih menggunakan generator data sintetik (`train_dummy_model()`).
+3. **Knowledge Base RAG (`rag/vectorstore.py`):** Saat ini berisi 4 dokumen framework awal (AIDA, PAS, Cialdini Social Proof, Scarcity).
