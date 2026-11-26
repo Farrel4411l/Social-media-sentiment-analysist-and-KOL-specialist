@@ -1,93 +1,86 @@
 <!--
 Author: Muhammad Farrel Haidar
-Project: AI PR & KOL Specialist DSS, Empirical NLP Research & Academic Archive
+Branch: penelitian (Empirical NLP Research & Academic Publications)
 -->
 
-# AI PR & KOL Specialist: Product MVP, Empirical NLP Research & Coursework Repository
+# Research Pipeline & Publications — Indonesian E-Commerce Sentiment Analysis (Neutral Collapse)
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.100%2B-009688.svg)](https://fastapi.tiangolo.com/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B.svg)](https://streamlit.io/)
-[![HuggingFace IndoBERT](https://img.shields.io/badge/HuggingFace-IndoBERT-yellow.svg)](https://huggingface.co/indobenchmark/indobert-base-p1)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-
-Repositori ini telah dirapikan dan dipisahkan berdasarkan **3 domain utama** serta **branch khusus** agar tim pengembang dan AI agent dapat langsung berfokus pada pembuatan **MVP Produk** tanpa kebingungan oleh berkas penelitian maupun tugas kuliah.
-
-> 📖 **Panduan Wajib untuk Tim & AI Agent:**
-> - [STRUCTURE.md](STRUCTURE.md) — Pemetaan lengkap struktur folder, histori perapian, dan strategi branch.
-> - [AGENTS.md](AGENTS.md) — Aturan navigasi & batasan khusus untuk AI Coding Agents.
+> 🌿 **Branch Aktif: `penelitian`**  
+> Branch ini dikhususkan untuk **eksperimen Machine Learning / Deep Learning NLP, dataset, notebook reproduksibilitas, aset visualisasi 300 DPI, dan naskah publikasi ilmiah (JISKa, SKANIKA, Scopus)**.  
+> Untuk mengembangkan aplikasi **Produk MVP**, silakan pindah ke branch `produk` (`git checkout produk`). Lihat [AGENTS.md](AGENTS.md) dan [STRUCTURE.md](STRUCTURE.md).
 
 ---
 
-## 🌿 Strategi Branch Repositori
-
-| Branch | Tujuan | Kondisi Struktur |
-|---|---|---|
-| **`produk`** | **Pengembangan MVP Produk** (*AI PR & KOL Specialist DSS*) | Hanya berisi kode & runtime produk (`api/`, `frontend/`, `rag/`, `models/`, `scraper/`, `data/`, `prototypes/`, `run.bat`) di root agar langsung siap dijalankan. |
-| **`penelitian`** | **Uji Coba Riset NLP & Publikasi Jurnal** | Berisi korpus 16k→12.777 ulasan, notebook, skrip training & eksperimen (`update.md`), aset 300 DPI, serta manuskrip JISKa/SKANIKA/Scopus. |
-| **`tugas-kuliah`** | **Arsip Tugas Kuliah** | Berisi tugas mata kuliah Java OOP (`oop-java/`) dan Makalah UTS / Draft Skripsi Bahasa Indonesia (`makalah-uts-skripsi-indo/`). |
-| **`main`** *(branch ini)* | **Monorepo Overview Terstruktur** | Menyimpan seluruh komponen secara terpisah ke dalam 3 folder: [`product/`](product/), [`research/`](research/), dan [`coursework/`](coursework/). |
-
-Untuk mulai fokus mengembangkan MVP produk:
-```bash
-git checkout produk
-```
-
----
-
-## 📁 Ringkasan Struktur Folder (`main`)
+## 📁 Struktur Branch `penelitian`
 
 ```text
-cobapenelitianpart4/
-├── product/                        # [1] Cikal Bakal Produk (MVP AI PR & KOL Specialist DSS)
-│   ├── api/                        # FastAPI backend (main.py)
-│   ├── frontend/                   # Streamlit dashboard (app.py)
-│   ├── rag/                        # ChromaDB vectorstore & RAG orchestrator
-│   ├── models/                     # sentiment_engine.py, budget_predictor.py, slm_generator.py
-│   ├── scraper/                    # social_scraper.py (Apify Instagram & NewsAPI)
-│   ├── data/                       # budget_model.joblib & chroma_db/
-│   ├── prototypes/                 # Uji coba LLM awal (test_ddgs, test_g4f, test_gemini)
-│   ├── requirements.txt
-│   └── run.bat
+penelitian/
+├── data/
+│   ├── raw/                        # 16.000 ulasan mentah Play Store (Tokopedia, Shopee, Lazada, Bukalapak)
+│   ├── processed/                  # dataset_clean.csv (12.777 ulasan bersih)
+│   ├── splits/                     # Stratified train (10.221), val (1.278), test (1.278)
+│   ├── results/                    # Metrik CSV, training logs, McNemar & Cohen's Kappa JSON
+│   └── manual_validation_300_dual_annotators.csv
 │
-├── research/                       # [2] Uji Coba Penelitian & Publikasi Jurnal
-│   ├── data/                       # Dataset raw (16k), clean (12.777), splits, IAA, results
-│   ├── models/                     # TF-IDF, XGBoost, tokenizer/config IndoBERT/XLM-R, README.md
-│   ├── notebooks/                  # 01_data_collection .. 05_comparative_analysis.ipynb
-│   ├── scraper/                    # Google Play Store scraper (gplay_scraper.py)
-│   ├── scripts/                    # Pipeline Opsi B + experiments/ (overnight runs & ensemble)
-│   ├── paper_assets/               # Grafik 300 DPI, table1..4, statistik McNemar/Kappa
-│   ├── publications/               # drafts/, templates/, jiska/, skanika/, tools/, scratch_archive/
-│   ├── docs/                       # IMPLEMENTATION_PLAN.md, README_reproducibility.md, update.md
-│   └── requirements.txt
+├── models/
+│   ├── README.md                   # Panduan bobot & checkpoint model riset
+│   ├── tfidf_vectorizer.pkl        # TF-IDF (10k fitur)
+│   ├── xgb_tfidf.pkl               # XGBoost classifier
+│   ├── indobert_finetuned/         # Checkpoint kanonikal IndoBERT-base-p1
+│   ├── indobertweet_finetuned/     # IndoBERTweet social domain variant
+│   └── ...                         # Varian eksperimen lanjutan (p2, focal, smoothed, xlm_roberta, dll.)
 │
-├── coursework/                     # [3] Tugas Kuliah (Tema/Masalah Serupa)
-│   ├── oop-java/                   # Java 21 OOP Demo (src/, README_JAVA_PRESENTATION.md, PRESENTASI_DOSEN.md)
-│   └── makalah-uts-skripsi-indo/   # Makalah UTS / Skripsi Cover–Bab II IBI KKG (output/, assets/, scripts/, references_template_ibikkg/)
+├── notebooks/                      # 01_data_collection .. 05_comparative_analysis.ipynb
+├── scraper/
+│   └── gplay_scraper.py            # Bulk Google Play Store corpus scraper
 │
-├── AGENTS.md                       # Instruksi navigasi khusus AI Agents
-├── STRUCTURE.md                    # Dokumentasi detail struktur & strategi branch
-└── README.md                       # Dokumentasi utama ini
+├── scripts/                        # Pipeline eksekusi riset (run dari root branch penelitian)
+│   ├── run_preprocessing.py
+│   ├── train_baseline_rf_xgb.py
+│   ├── train_baseline_smote.py
+│   ├── train_indobert.py
+│   ├── train_indobertweet.py
+│   ├── run_comparative_analysis.py
+│   ├── sync_notebooks.py
+│   └── experiments/                # Eksperimen lanjutan 17 konfigurasi (lihat docs/update.md)
+│
+├── paper_assets/                   # Visualisasi 300 DPI, table1..4 CSV, error analysis, + exploratory/
+├── publications/                   # Seluruh naskah & tooling penulisan jurnal
+│   ├── drafts/                     # MANUSCRIPT_DRAFT_EN.md, brief_jurnal_scopus.md, V3 DRAFT.pdf
+│   ├── templates/                  # Template JISKa 2025 & SKANIKA 2024
+│   ├── jiska/                      # final/ (Camera Ready, Review Submission, Cover Letter) & revisions/ (1..11)
+│   ├── skanika/                    # SKANIKA_Manuscript_Indo.* & Cover_Letter_SKANIKA_Indo.*
+│   ├── tools/                      # Generator & verifikator DOCX/PDF
+│   └── scratch_archive/            # Arsip skrip/file debug persamaan OMML & tabel
+│
+├── docs/
+│   ├── IMPLEMENTATION_PLAN.md      # Rencana implementasi Opsi B
+│   ├── README_reproducibility.md   # Panduan reproduksibilitas seed=42
+│   └── update.md                   # Audit eksperimen semalam (17 konfigurasi, Bayes error ceiling)
+│
+├── AGENTS.md
+├── STRUCTURE.md
+└── requirements.txt
 ```
 
 ---
 
-## 🔬 Ringkasan Singkat Komponen Utama
+## 🔬 Ringkasan Hasil Benchmark Kanonikal (Test Set, $N = 1.278$)
 
-1. **Cikal Bakal Produk (`product/` — aktif di branch `produk`):**
-   - Pipeline DSS end-to-end: Scraping keyword (Apify Instagram + NewsAPI) $\rightarrow$ Analisis Sentimen & Emosi (`sentiment_engine.py`) $\rightarrow$ Retrieval Framework Marketing via ChromaDB (`rag/`) $\rightarrow$ Pembuatan KOL Brief JSON via Gemini API/MockLLM (`slm_generator.py`) $\rightarrow$ Estimasi Budget & Proyeksi ROI (`budget_predictor.py`).
-2. **Uji Coba Penelitian (`research/` — aktif di branch `penelitian`):**
-   - Studi komparatif *Neutral Collapse* pada 12.777 ulasan bersih e-commerce Indonesia (Tokopedia, Shopee, Lazada, Bukalapak; Cohen's Kappa $\kappa = 0.8662$).
-   - Benchmark utama Opsi B: IndoBERT-base-p1 meraih **Akurasi 65.26%, Macro-F1 61.76%, F1-Netral 40.73%, ROC-AUC 0.8055** (McNemar Netral $\chi^2 = 78.64, p < 0.0001$), disertai 17 variasi eksperimen lanjutan di `research/docs/update.md` dan naskah siap terbit untuk JISKa, SKANIKA, dan Scopus.
-3. **Tugas Kuliah (`coursework/` — aktif di branch `tugas-kuliah`):**
-   - **Java OOP:** Demonstrasi *God Method & Scope Leak* (`BadKolCampaignEngine.java`) vs *Single Responsibility Principle* (`GoodKolCampaignEngine.java`).
-   - **Makalah UTS / Draft Skripsi Bahasa Indonesia:** Naskah Cover s.d. Bab II & Daftar Pustaka format IBI Kwik Kian Gie (`Skripsi_Analisis_Sentimen_IndoBERT_Cover_sd_Bab2.pdf`).
+| Model | Strategi | Accuracy | Macro-F1 | F1 Netral | ROC-AUC |
+|---|---|:---:|:---:|:---:|:---:|
+| **Random Forest** | TF-IDF (10k) + Balanced | 62.60% | 48.27% | 7.31% | 0.7430 |
+| **Random Forest + SMOTE** | TF-IDF + SMOTE | 61.97% | 53.40% | 24.49% | 0.7383 |
+| **XGBoost** | TF-IDF (10k) + Early Stop | 64.08% | 53.05% | 18.39% | 0.7540 |
+| **XGBoost + SMOTE** | TF-IDF + SMOTE | 60.80% | 53.96% | 26.58% | 0.7523 |
+| **IndoBERT (`base-p1`)** | `max_len=256`, Weighted CE | **65.26%** | **61.76%** | **40.73%** | **0.8055** |
+| **IndoBERTweet** | `max_len=256`, Weighted CE | 63.46% | 61.23% | **42.23%** | 0.8016 |
+
+- **Human IAA:** $\kappa = 0.8662$ ($N = 300$), Heuristic Consistency Audit: $89.39\%$.
+- **McNemar Test (Subset Netral, $N = 268$):** $\chi^2 = 78.64, p < 0.0001$.
+- **Catatan Reproduksibilitas:** Lihat [docs/README_reproducibility.md](docs/README_reproducibility.md) dan laporan eksperimen lanjutan di [docs/update.md](docs/update.md).
 
 ---
 
-## 👨‍💻 Kontributor & Peneliti
-- **Nama:** Muhammad Farrel Haidar (*Lead Researcher & Developer*)
-- **Program Studi:** S1 Teknik Informatika (Angkatan 2024, Semester 5)
-- **Email:** [muhammadfarrelhaidar@gmail.com](mailto:muhammadfarrelhaidar@gmail.com)
-- **LinkedIn:** [Muhammad Farrel Haidar](https://www.linkedin.com/in/muhammad-farrel-haidar-69364238a)
-- **GitHub:** [Farrel4411l](https://github.com/Farrel4411l)
+## 👨‍💻 Peneliti
+- **Muhammad Farrel Haidar** — S1 Teknik Informatika, IBI Kwik Kian Gie (`muhammadfarrelhaidar@gmail.com`)
