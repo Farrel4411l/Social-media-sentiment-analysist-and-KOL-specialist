@@ -1,0 +1,22 @@
+2026-10-18 01:47:09,188 [INFO] ================================================================================
+2026-10-18 01:47:09,188 [INFO] INDOBERT LABEL SMOOTHING (EPSILON=0.1) & UNWEIGHTED LOSS EXPERIMENT
+2026-10-18 01:47:09,188 [INFO] ================================================================================
+2026-10-18 01:47:09,221 [INFO] Hardware Accelerator: cuda (NVIDIA GeForce RTX 4070 Laptop GPU)
+2026-10-18 01:47:09,311 [INFO] Partisi Data: Train=10,221, Val=1,278, Test=1,278
+2026-10-18 01:47:09,311 [INFO] Memuat Pretrained Tokenizer & Model: indobenchmark/indobert-base-p1...
+2026-10-18 01:47:11,043 [INFO] Membangun PyTorch Datasets (max_length=256)...
+2026-10-18 01:47:11,304 [INFO] 
+----------------------------------------------------------------------
+2026-10-18 01:47:11,305 [INFO] MEMULAI PELATIHAN INDOBERT DENGAN LABEL SMOOTHING (EPSILON=0.1)...
+2026-10-18 01:47:11,305 [INFO] ----------------------------------------------------------------------
+2026-10-18 01:54:51,053 [INFO] Pelatihan selesai dalam 459.75 detik (7.66 menit).
+2026-10-18 01:54:51,497 [INFO] 
+----------------------------------------------------------------------
+2026-10-18 01:54:51,497 [INFO] EVALUASI TEST SET INDOBERT LABEL SMOOTHING (N = 1.278)...
+2026-10-18 01:54:51,497 [INFO] ----------------------------------------------------------------------
+2026-10-18 01:54:55,083 [INFO] Saved: data/results/metrics_indobert_smoothed.csv
+2026-10-18 01:54:55,093 [INFO] 
+================================================================================
+2026-10-18 01:54:55,094 [INFO] HASIL TEST SET INDOBERT SMOOTHED: Accuracy = 66.28%, Macro-F1 = 55.71%, F1 Netral = 19.89%
+2026-10-18 01:54:55,094 [INFO] Target 80% Tercapai: TIDAK (BELUM TERCAPAI)
+2026-10-18 01:54:55,094 [INFO] ================================================================================
